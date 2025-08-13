@@ -21,7 +21,8 @@ public class EmailConsumerService {
     )
     @RetryableTopic(
             attempts = "5",
-            backoff = @Backoff( delay = 1000, multiplier = 2)
+            backoff = @Backoff( delay = 1000, multiplier = 2),
+            dltTopicSuffix = ".dlt"
     )
     public void consume(String message){
         log.info("Message received: {} topic : {}",message,TOPIC);
