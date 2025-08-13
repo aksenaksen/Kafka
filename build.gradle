@@ -14,18 +14,15 @@ subprojects {
         mavenCentral()
     }
     
-    java {
-        toolchain {
-            languageVersion = JavaLanguageVersion.of(24)
-        }
-    }
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
     
     tasks.named('test') {
         useJUnitPlatform()
     }
 }
 
-configure(subprojects.findAll { it.name != 'shared' }) {
+configure(subprojects.findAll()) {
     apply plugin: 'org.springframework.boot'
     apply plugin: 'io.spring.dependency-management'
     

@@ -1,8 +1,7 @@
 package com.example.emailproducer;
 
 import com.example.shared.EmailSendMessage;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.example.shared.JsonUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -19,18 +18,7 @@ public class EmailService {
                 request.getFrom(),  request.getTo(), request.getSubject(), request.getBody()
         );
 
-        kafkaTemplate.send(TOPIC, objectToJson(message));
-    }
-
-    public String objectToJson(Object object) {
-        ObjectMapper mapper = new ObjectMapper();
-        String json;
-        try {
-            json = mapper.writeValueAsString(object);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("Json변환 실패");
-        }
-        return json;
+        kafkaTemplate.send(TOPIC, JsonUtil.objectToJson(message));
     }
 
 }
