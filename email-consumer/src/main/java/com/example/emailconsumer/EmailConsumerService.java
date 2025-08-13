@@ -4,6 +4,8 @@ import com.example.shared.EmailSendMessage;
 import com.example.shared.JsonUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.annotation.RetryableTopic;
+import org.springframework.retry.annotation.Backoff;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,10 +19,20 @@ public class EmailConsumerService {
             topics = TOPIC,
             groupId = groupId
     )
+    @RetryableTopic(
+            attempts = "5",
+            backoff = @Backoff( delay = 1000, multiplier = 2)
+    )
     public void consume(String message){
         log.info("Message received: {} topic : {}",message,TOPIC);
 
         EmailSendMessage emailSendMessage = JsonUtil.jsonToObject(message,EmailSendMessage.class);
+
+        if(emailSendMessage.getTo().equals("fail@email")){
+            log.error("Email Send Failed");
+            throw new RuntimeException("처리 실패 재시도");
+        }
+
 
         log.info("Desirialize Object: {}",emailSendMessage.toString());
     }
