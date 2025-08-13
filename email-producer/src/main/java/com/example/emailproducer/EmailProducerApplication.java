@@ -1,13 +1,13 @@
-package com.example.kafkalearning;
+package com.example.emailproducer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class KafkaLearningApplication {
+public class EmailProducerApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(KafkaLearningApplication.class, args);
+        SpringApplication.run(EmailProducerApplication.class, args);
     }
 
 }

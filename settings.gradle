@@ -1,1 +1,5 @@
 rootProject.name = 'kafka-learning'
+
+include 'shared'
+include 'email-producer'
+include 'email-consumer'
