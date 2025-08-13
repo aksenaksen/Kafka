@@ -6,6 +6,7 @@ spring:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
-
+      properties:
+        partitioner.class: org.apache.kafka.clients.producer.RoundRobinPartitioner
 server:
   port: 8080

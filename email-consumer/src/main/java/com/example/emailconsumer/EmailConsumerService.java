@@ -17,7 +17,8 @@ public class EmailConsumerService {
 
     @KafkaListener(
             topics = TOPIC,
-            groupId = groupId
+            groupId = groupId,
+            concurrency = "3"
     )
     @RetryableTopic(
             attempts = "5",
@@ -32,6 +33,13 @@ public class EmailConsumerService {
         if(emailSendMessage.getTo().equals("fail@email")){
             log.error("Email Send Failed");
             throw new RuntimeException("처리 실패 재시도");
+        }
+
+        try
+        {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
 
 
