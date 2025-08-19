@@ -1,5 +1,6 @@
 apply plugin: 'java-library'
 
 dependencies {
-
+    api 'org.springframework.kafka:spring-kafka'
+    api 'org.springframework:spring-context'
 }
